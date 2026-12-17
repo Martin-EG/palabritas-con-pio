@@ -1,3 +1,5 @@
+![Palabritas con Pío: Pío y Coco en el camino junto a tarjetas de palabras](docs/banner.png)
+
 # Palabritas con Pío (Flutter)
 
 App para Android y iOS que enseña las primeras palabras en español a niños pequeños. Es la versión nativa del juego web Palabritas: un mapa de mundos, Pío y Coco presentan cada palabra con un dibujo y sus sílabas, el niño intenta decirla y después juega a encontrar el dibujo correcto.
@@ -30,7 +32,9 @@ tool/                scripts que generan los assets
 
 ## Ilustraciones
 
-Los dibujos salen del juego web para que las dos versiones sean iguales. Para regenerarlos:
+Los dibujos salen del juego web para que las dos versiones sean iguales. El banner de este README (`docs/banner.png`) se arma en `tool/banner.html` con esos mismos dibujos; el comando para regenerarlo está al inicio de ese archivo.
+
+Para regenerar los dibujos:
 
 ```bash
 node tool/export_art.js ../primeras-palabras/palabritas/index.html

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!--
+  Banner del README (1280×640). Usa los mismos dibujos de la app.
+  Para regenerar docs/banner.png:
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars \
+    --window-size=1280,640 --virtual-time-budget=4000 --screenshot=docs/banner.png tool/banner.html
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Palabritas con Pío</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 1280px; height: 640px; overflow: hidden; }
+  body { font-family: "Baloo 2", system-ui, sans-serif; color: #2b2340; }
+  .b { position: relative; width: 1280px; height: 640px; overflow: hidden;
+       background: linear-gradient(#6ec3ef, #d6f0fa 58%); }
+  .land { position: absolute; inset: 0; width: 100%; height: 100%; }
+  img { position: absolute; display: block; }
+  .sun { right: 34px; top: 22px; width: 110px; }
+  h1 { position: absolute; left: 64px; top: 30px; margin: 0; font-size: 104px; line-height: .95; font-weight: 800;
+       color: #fffdf7; text-shadow: 0 7px 0 #3a8fc0; letter-spacing: .5px; }
+  h1 span { display: block; font-size: 80px; }
+  .sub { position: absolute; left: 66px; top: 236px; background: #fffdf7; border-radius: 999px; padding: 8px 26px 6px;
+         font-size: 25px; font-weight: 600; box-shadow: 0 5px 0 rgba(43,35,64,.18); }
+  .card { position: absolute; width: 170px; background: #fffdf7; border-radius: 30px; padding: 14px 14px 4px;
+          box-shadow: 0 9px 0 rgba(43,35,64,.16); text-align: center; }
+  .card img { position: static; width: 100%; }
+  .card b { display: block; white-space: nowrap; font-size: 28px; line-height: 1.1; color: #d9631f; letter-spacing: 1px; }
+</style>
+</head>
+<body>
+<div class="b">
+  <img class="sun" src="../assets/scene/sun.svg" alt="">
+  <img src="../assets/scene/cloud.svg" style="left:600px;top:40px;width:150px" alt="">
+  <img src="../assets/scene/cloud.svg" style="left:960px;top:24px;width:120px" alt="">
+  <img class="land" src="../assets/scene/land.svg" alt="" style="object-fit:fill">
+  <img src="../assets/scene/tree.svg" style="left:470px;top:300px;width:120px" alt="">
+  <img src="../assets/scene/tree.svg" style="left:1150px;top:292px;width:140px" alt="">
+  <img src="../assets/scene/bush.svg" style="left:600px;top:360px;width:64px" alt="">
+
+  <h1>Palabritas<span>con Pío</span></h1>
+  <div class="sub">Primeras palabras en español · Android y iOS</div>
+
+  <img src="../assets/chars/pio.svg" style="left:96px;top:308px;height:160px" alt="">
+  <img src="../assets/chars/coco.svg" style="left:268px;top:300px;height:164px" alt="">
+
+  <div class="card" style="left:690px;top:118px;transform:rotate(-6deg)"><img src="../assets/art/manzana.svg" alt=""><b>man-za-na</b></div>
+  <div class="card" style="left:886px;top:136px;transform:rotate(4deg)"><img src="../assets/art/perro.svg" alt=""><b>pe-rro</b></div>
+  <div class="card" style="left:1082px;top:150px;width:160px;transform:rotate(-3deg)"><img src="../assets/art/sol.svg" alt=""><b>sol</b></div>
+</div>
+</body>
+</html>

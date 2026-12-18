@@ -87,7 +87,7 @@ flutter build ios --simulator --debug
 
 1. Abre `ios/Runner.xcworkspace` en Xcode.
 2. En **Runner > Signing & Capabilities**, elige tu equipo (Team). Con una cuenta de Apple gratuita basta para tu propio iPhone.
-3. Si Xcode dice que el identificador ya existe, cambia el **Bundle Identifier** (`com.palabritas.palabritas`) por uno tuyo.
+3. Si Xcode dice que el identificador ya existe, cambia el **Bundle Identifier** (`io.github.martineg.palabritas`) por uno tuyo.
 4. Conecta el iPhone, acepta "Confiar en este equipo" y corre `flutter run`. La primera vez, en el iPhone ve a **Ajustes > General > VPN y gestión de dispositivos** y confía en tu certificado de desarrollador.
 
 **Para App Store o TestFlight** necesitas una cuenta de Apple Developer de pago:

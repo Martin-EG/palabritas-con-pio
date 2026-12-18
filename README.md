@@ -32,7 +32,7 @@ tool/                scripts que generan los assets
 
 ## Ilustraciones
 
-Los dibujos salen del juego web para que las dos versiones sean iguales. El banner de este README (`docs/banner.png`) se arma en `tool/banner.html` con esos mismos dibujos; el comando para regenerarlo está al inicio de ese archivo.
+Los dibujos salen del juego web para que las dos versiones sean iguales. El banner de este README (`docs/banner.png`) se arma en `tool/banner.html` con esos mismos dibujos; el comando para regenerarlo está al inicio de ese archivo. El icono de la app (Pío en el pasto) sale de `tool/icon/*.svg`; `sh tool/icon/render.sh` lo vuelve a generar en todos los tamaños de iOS y Android, incluido el icono adaptable de Android.
 
 Para regenerar los dibujos:
 

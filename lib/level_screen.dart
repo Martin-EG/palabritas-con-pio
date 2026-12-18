@@ -343,6 +343,8 @@ class _LevelScreenState extends State<LevelScreen> with TickerProviderStateMixin
     // Tamaños según orientación (igual que la versión web).
     double pioH, cocoH, castX, castBottom, bubbleW, bubbleTop;
     double? bubbleLeft;
+    double sayW = 640;
+    double? castW; // known row width, to center it exactly on castX
     if (!landscape) {
       pioH = min(H * .21, W * .38);
       cocoH = min(H * .19, W * .34);
@@ -359,13 +361,19 @@ class _LevelScreenState extends State<LevelScreen> with TickerProviderStateMixin
       bubbleTop = max(78 + pad.top, H * .09);
       bubbleLeft = W * .56;
     } else {
-      pioH = H * .38;
-      cocoH = H * .34;
-      castX = W * .21;
+      // Three columns inside the safe area, so nothing overlaps:
+      // Pío and Coco | bubble (tail pointing at them) | dialog box.
+      final x0 = pad.left + 12, cw = W - pad.left - pad.right - 24;
+      pioH = H * .34;
+      cocoH = H * .30;
+      // Width of the Pío + Coco row (SVG aspect ratios 104:118 and 84:140).
+      castW = pioH * 104 / 118 + H * .02 + cocoH * 84 / 140;
+      castX = x0 + castW / 2 + cw * .02;
       castBottom = H * .24;
-      bubbleW = min(H * .5, W * .26);
+      bubbleW = min(H * .48, cw * .25);
       bubbleTop = 54 + pad.top;
-      bubbleLeft = W * .38;
+      bubbleLeft = castX + castW / 2 + 60; // room for the tail
+      sayW = min(x0 + cw - (bubbleLeft + bubbleW + 16), 360);
     }
     final side = landscape;
 
@@ -414,7 +422,7 @@ class _LevelScreenState extends State<LevelScreen> with TickerProviderStateMixin
             );
 
     final say = Container(
-      constraints: BoxConstraints(maxWidth: landscape && !tall ? min(W * .36, 340) : 640),
+      constraints: BoxConstraints(maxWidth: sayW),
       padding: const EdgeInsets.fromLTRB(18, 10, 18, 14),
       decoration: BoxDecoration(color: cream, borderRadius: BorderRadius.circular(18), boxShadow: const [BoxShadow(color: Color(0x402B2340), offset: Offset(0, 6))]),
       child: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -462,7 +470,8 @@ class _LevelScreenState extends State<LevelScreen> with TickerProviderStateMixin
         bottom: castBottom,
         child: IgnorePointer(
           child: Align(
-            alignment: Alignment(castX / W * 2 - 1, 0),
+            // Align places the child's left edge at (W - w) * (a + 1) / 2.
+            alignment: Alignment(castW == null ? castX / W * 2 - 1 : (2 * castX - W) / (W - castW), 0),
             child: ValueListenableBuilder(
               valueListenable: app.voice.talking,
               builder: (_, talking, _) => Row(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.end, children: [
@@ -482,7 +491,7 @@ class _LevelScreenState extends State<LevelScreen> with TickerProviderStateMixin
         child: bubbleLeft == null ? Center(child: bubble) : bubble,
       ),
       if (landscape && !tall)
-        Positioned(right: 12 + pad.right, bottom: 12 + pad.bottom, child: SizedBox(width: min(W * .36, 340), child: say))
+        Positioned(right: 12 + pad.right, bottom: 12 + pad.bottom, child: SizedBox(width: sayW, child: say))
       else
         Positioned(left: 16 + pad.left, right: 16 + pad.right, bottom: max(14, H * .025) + pad.bottom, child: Center(child: say)),
     ]);

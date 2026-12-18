@@ -378,7 +378,7 @@ class _LevelScreenState extends State<LevelScreen> with TickerProviderStateMixin
         button: true,
         label: 'Escuchar ${w.text}',
         child: _hopping(CustomPaint(
-          painter: _TailPainter(side: side),
+          foregroundPainter: _TailPainter(side: side),
           child: Container(
             width: bubbleW,
             padding: EdgeInsets.fromLTRB(14, 14, 14, simple ? 14 : 6),
@@ -395,6 +395,23 @@ class _LevelScreenState extends State<LevelScreen> with TickerProviderStateMixin
         )),
       ),
     );
+
+    Widget lodijo(bool expand) => Pulse(
+              on: turnOn && !praised,
+              child: BigButton(
+                label: '¡Lo dijo!',
+                big: simple,
+                expand: expand,
+                color: green,
+                shadow: const Color(0xFF2A8A3F),
+                onTap: praised
+                    ? null
+                    : () {
+                        app.listener.stop();
+                        _praise(true);
+                      },
+              ),
+            );
 
     final say = Container(
       constraints: BoxConstraints(maxWidth: landscape && !tall ? min(W * .36, 340) : 640),
@@ -424,24 +441,16 @@ class _LevelScreenState extends State<LevelScreen> with TickerProviderStateMixin
         AnimatedOpacity(
           opacity: turnOn ? 1 : .4,
           duration: const Duration(milliseconds: 300),
-          child: Wrap(alignment: WrapAlignment.center, spacing: 12, runSpacing: 8, children: [
-            Pulse(
-              on: turnOn && !praised,
-              child: BigButton(
-                label: '¡Lo dijo!',
-                big: simple,
-                color: green,
-                shadow: const Color(0xFF2A8A3F),
-                onTap: praised
-                    ? null
-                    : () {
-                        app.listener.stop();
-                        _praise(true);
-                      },
-              ),
-            ),
-            if (!simple) GhostButton(label: k < list.length - 1 ? 'Saltar' : '¡A jugar!', onTap: _skip),
-          ]),
+          child: simple
+              ? Center(child: lodijo(false))
+              : ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 440),
+                  child: Row(children: [
+                    Expanded(child: lodijo(true)),
+                    const SizedBox(width: 12),
+                    Expanded(child: GhostButton(label: k < list.length - 1 ? 'Saltar' : '¡A jugar!', onTap: _skip, large: true)),
+                  ]),
+                ),
         ),
       ]),
     );
@@ -558,21 +567,24 @@ class _TailPainter extends CustomPainter {
   final bool side;
   @override
   void paint(Canvas canvas, Size s) {
+    // Painted over the bubble so its base blends into the bubble's edge and
+    // covers the bubble's own shadow; gets a matching shadow of its own.
     final p = Path();
     if (side) {
-      final y = s.height * .7;
+      final y = s.height * .68;
       p
-        ..moveTo(2, y - 16)
-        ..lineTo(-24, y)
-        ..lineTo(2, y + 16);
+        ..moveTo(6, y - 28)
+        ..quadraticBezierTo(-14, y + 4, -44, y + 22)
+        ..quadraticBezierTo(-10, y + 20, 6, y + 26);
     } else {
-      final x = s.width * .34;
+      final x = s.width * .3;
       p
-        ..moveTo(x, s.height - 2)
-        ..lineTo(x + 14, s.height + 22)
-        ..lineTo(x + 28, s.height - 2);
+        ..moveTo(x, s.height - 6)
+        ..quadraticBezierTo(x + 4, s.height + 22, x - 16, s.height + 46)
+        ..quadraticBezierTo(x + 26, s.height + 34, x + 58, s.height - 6);
     }
     p.close();
+    canvas.drawPath(p.shift(const Offset(0, 8)), Paint()..color = const Color(0x262B2340));
     canvas.drawPath(p, Paint()..color = cream);
   }
 

@@ -314,11 +314,14 @@ class RoundButton extends StatelessWidget {
 
 /// Botón grande del juego (naranja o verde) con sombra sólida.
 class BigButton extends StatelessWidget {
-  const BigButton({super.key, required this.label, required this.onTap, this.color = orange, this.shadow = const Color(0xFFC95F1C), this.big = false, this.icon});
+  const BigButton({super.key, required this.label, required this.onTap, this.color = orange, this.shadow = const Color(0xFFC95F1C), this.big = false, this.icon, this.expand = false});
   final String label;
   final VoidCallback? onTap;
   final Color color, shadow;
   final bool big;
+
+  /// Fills the width it is given (label centered), to pair with another button.
+  final bool expand;
   final IconData? icon;
   @override
   Widget build(BuildContext context) => Opacity(
@@ -327,29 +330,45 @@ class BigButton extends StatelessWidget {
           onTap: onTap,
           child: Container(
             constraints: BoxConstraints(minHeight: big ? 80 : 60),
-            padding: EdgeInsets.symmetric(horizontal: big ? 44 : 28, vertical: 10),
+            alignment: expand ? Alignment.center : null,
+            padding: EdgeInsets.symmetric(horizontal: big ? 44 : (expand ? 14 : 28), vertical: 10),
             decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(99), boxShadow: [BoxShadow(color: shadow, offset: const Offset(0, 6))]),
-            child: Row(mainAxisSize: MainAxisSize.min, children: [
-              Text(label, style: TextStyle(color: Colors.white, fontSize: big ? 32 : 24, fontWeight: FontWeight.w800)),
-              if (icon != null) ...[const SizedBox(width: 6), Icon(icon, color: Colors.white, size: 28)],
-            ]),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                Text(label, style: TextStyle(color: Colors.white, fontSize: big ? 32 : 24, fontWeight: FontWeight.w800)),
+                if (icon != null) ...[const SizedBox(width: 6), Icon(icon, color: Colors.white, size: 28)],
+              ]),
+            ),
           ),
         ),
       );
 }
 
 class GhostButton extends StatelessWidget {
-  const GhostButton({super.key, required this.label, required this.onTap});
+  const GhostButton({super.key, required this.label, required this.onTap, this.large = false});
   final String label;
   final VoidCallback onTap;
+
+  /// Same height and text size as [BigButton], filling the width it is given.
+  final bool large;
   @override
   Widget build(BuildContext context) => GestureDetector(
         onTap: onTap,
         child: Container(
-          constraints: const BoxConstraints(minHeight: 48),
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
-          decoration: BoxDecoration(color: cream, border: Border.all(color: ink, width: 2), borderRadius: BorderRadius.circular(99)),
-          child: Text(label, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: ink)),
+          constraints: BoxConstraints(minHeight: large ? 60 : 48),
+          alignment: large ? Alignment.center : null,
+          padding: EdgeInsets.symmetric(horizontal: large ? 14 : 18, vertical: 8),
+          decoration: BoxDecoration(
+            color: cream,
+            border: Border.all(color: ink, width: 2),
+            borderRadius: BorderRadius.circular(99),
+            boxShadow: large ? const [BoxShadow(color: Color(0x332B2340), offset: Offset(0, 6))] : null,
+          ),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(label, style: TextStyle(fontSize: large ? 24 : 17, fontWeight: large ? FontWeight.w800 : FontWeight.w700, color: ink)),
+          ),
         ),
       );
 }
